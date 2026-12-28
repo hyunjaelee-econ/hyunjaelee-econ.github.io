@@ -1,291 +1,303 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Hyunjae Lee</title>
-  <meta name="description" content="Hyunjae Lee — Economics" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hyunjae Lee | Economics, UNC&ndash;Chapel Hill</title>
+  <meta name="description" content="Hyunjae Lee, PhD candidate in Economics at UNC-Chapel Hill. Research in macroeconomics, innovation policy, and long-run growth.">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <style>
-    :root{
-      --bg:#ffffff;
-      --panel:#ffffff;
-      --text:#000000;
-      --muted:#767676;
-      --link:#4B9CD3;
-      --border:transparent;
-      --shadow:none;
-      --maxw:900px;
-      --navw:240px;
+    :root {
+      --navy: #13294b;
+      --ink: #202b39;
+      --muted: #556476;
+      --link: #126392;
+      --blue: #4b9cd3;
+      --line: #d3dfea;
+      --top: clamp(2rem, 4vw, 3.5rem);
     }
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0; background:var(--bg); color:var(--text);
-      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-      line-height:1.7;
-      display:flex;
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 1.5rem; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #fff;
+      font: 1rem/1.58 system-ui, -apple-system, "Segoe UI", sans-serif;
     }
-    .nav{
-      position:fixed; inset:0 auto 0 0; width:var(--navw);
-      border-right:1px solid var(--border); padding:2rem 1.25rem;
-      display:flex; flex-direction:column; gap:1rem;
-      background:#ffffff;
+    h1, h2, h3, h4, p, ul { margin: 0; }
+    a, button { color: var(--link); text-underline-offset: .2em; }
+    a { text-decoration: none; }
+    a:hover, button:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+    .skip { position: fixed; z-index: 5; top: -5rem; left: 1rem; padding: .6rem; background: white; }
+    .skip:focus { top: .5rem; }
+    .layout {
+      display: grid;
+      grid-template-columns: clamp(10.5rem, 16vw, 12rem) minmax(0, 1fr);
+      gap: clamp(2.6rem, 5.6vw, 4.75rem);
+      width: min(64rem, 90%);
+      margin: var(--top) auto 0;
+      align-items: start;
     }
-    .brand{font-weight:800; font-size:1.25rem; letter-spacing:.2px}
-    .brand small{display:block; color:var(--muted); font-weight:500}
-    .nav a{color:var(--text); text-decoration:none; display:block; padding:.35rem 0; border-radius:.2rem; opacity:.85}
-    .nav a:hover{opacity:1}
-    .nav a.active{font-weight:700; text-decoration:underline}
-    .wrap{margin-left:var(--navw); width:100%;}
-    .container{max-width:var(--maxw); margin:0 auto; padding:2.5rem 2rem}
-    h1{font-size:2.2rem; line-height:1.2; margin:0 0 .5rem 0}
-    .lead{color:var(--muted); max-width:70ch}
-    section{margin:2rem 0; background:transparent; border:none; border-radius:0; box-shadow:none}
-    section > .section-body{padding:0}
-    section h2{margin:0 0 .5rem 0; font-size:1.4rem}
-    p{margin:.4rem 0 1rem 0}
-    ul{margin:.5rem 0 1rem 0; padding-left:1.1rem}
-    a.inline{color:var(--link); text-decoration:none}
-    a.inline:hover{text-decoration:underline}
-    .pub{margin:.6rem 0;}
-    .pub .title {
-      font-weight:800;
-      font-size:1.1rem;
-      letter-spacing:0.3px;
-      text-wrap:balance;
-    }
-    .pub .presented-at{
+    .rail { position: sticky; top: var(--top); }
+    .portrait { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+    .mobile-photo { display: none; }
+    nav { display: grid; margin-top: 1.4rem; }
+    nav a {
       color: var(--muted);
-      font-size: .9rem;
-      margin: .25rem 0 .4rem 0;
+      padding: .48rem 0 .48rem 1rem;
+      border-left: 2px solid var(--line);
+      font-weight: 500;
     }
-    .pub .meta{color:var(--muted); font-size:.9rem}
-    .pub-header{display:flex; align-items:baseline; gap:.15rem .75rem; flex-wrap:wrap}
-    .pub-controls{display:inline-flex; align-items:baseline; gap:.75rem; white-space:nowrap}
-    .previous-title{
-      margin:.05rem 0 .35rem;
-      color:var(--muted);
-      font-size:.9rem;
-      text-wrap:balance;
+    nav a:hover, nav a[aria-current] {
+      border-color: var(--blue);
+      color: var(--navy);
+      text-decoration: none;
     }
-    .abstract-toggle{
-      appearance:none;  background:none;  border:0;
-      padding:0;  color:var(--link);  font:inherit;
-      cursor:pointer;
+    nav a[aria-current] { font-weight: 700; }
+    #about { scroll-margin-top: var(--top); }
+    h1 {
+      font: 600 clamp(2.3rem, 3.5vw, 2.95rem)/1.1 Georgia, "Times New Roman", serif;
+      letter-spacing: -.03em;
+      color: var(--navy);
     }
-    .abstract-toggle:hover{text-decoration:underline;}
-    .abstract-toggle::after{content:" ▾"; font-size:.8em;}
-    .abstract-toggle[aria-expanded="true"]::after{content:" ▴";}
-    .abstract-text{font-size:.9rem; margin:.35rem 0 .5rem;}
-    .abstract-text p{margin:0;}
-    @media (max-width: 860px){
-      :root{ --navw:100%; }
-      body{display:block; height:auto; min-height:100%}
-      .nav{
-        position:sticky; top:0; z-index:1; width:100%;
-        padding:.75rem 1.25rem; gap:.15rem;
-        border-right:none; border-bottom:1px solid var(--border); background:#fff;
-      }
-      .brand{line-height:1.35}
-      section{scroll-margin-top:9rem}
-      .wrap{margin-left:0}
-      .nav .links{display:flex; gap:1rem; overflow:auto; padding-bottom:.25rem}
-      .nav .social{order:3}
+    .affiliation { margin-top: .35rem; color: var(--muted); font-size: 1.05rem; }
+    .bio { margin-top: 1.05rem; font-size: 1.0625rem; line-height: 1.6; }
+    .contact, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1.5rem; }
+    .contact { margin-top: .55rem; }
+    .contact a {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      min-height: 2.5rem;
+      font-size: .985rem;
+      font-weight: 550;
     }
-    .about-photo{
-      width:180px;
-      aspect-ratio:3/4;
-      object-fit:cover;
-      border-radius:0;
-      margin:0;
-      border:1px solid var(--border);
+    .contact svg { width: 1.06em; height: 1.06em; fill: none; stroke: currentColor; stroke-width: 1.65; }
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 2.05rem 0 .85rem;
+      color: var(--navy);
+      font-size: 1.32rem;
+      line-height: 1.35;
+      letter-spacing: -.015em;
     }
-    .about{
-      display:grid;
-      grid-template-columns:180px 1fr;
-      gap:1.25rem;
-      align-items:start;
+    h2::after { content: ""; height: 1px; flex: 1; background: var(--line); }
+    h3 { text-wrap: balance; color: #132034; font-size: 1.15rem; line-height: 1.42; font-weight: 650; }
+    .paper-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1rem; justify-content: space-between; }
+    .paper-head a { color: inherit; }
+    .pdf { color: var(--link); font-size: .82em; font-weight: 600; white-space: nowrap; }
+    time, .previous, footer { font-size: .905rem; color: var(--muted); }
+    .summary { margin-top: .45rem; text-wrap: pretty; }
+    .previous { margin-top: .5rem; }
+    .actions { margin-top: .15rem; }
+    [hidden] { display: none !important; }
+    button {
+      display: inline-flex;
+      gap: .54rem;
+      align-items: center;
+      min-height: 2.5rem;
+      border: 0;
+      padding: 0;
+      background: none;
+      cursor: pointer;
+      font: inherit;
+      font-size: .93rem;
+      font-weight: 600;
     }
-    .about .bio p:first-child{margin-top:0}
-    @media (max-width: 680px){
-      .container{padding:1.5rem 1.25rem}
-      .about{grid-template-columns:minmax(0,1fr)}
-      .about .bio{overflow-wrap:anywhere}
+    button::after {
+      content: "";
+      width: .37rem; height: .37rem;
+      border: solid currentColor; border-width: 0 1.5px 1.5px 0;
+      transform: translateY(-.1rem) rotate(45deg);
+    }
+    button[aria-expanded="true"]::after { transform: translateY(.1rem) rotate(225deg); }
+    .panel { margin: .35rem 0 1.15rem; padding-left: 1rem; border-left: 2px solid var(--line); font-size: .965rem; }
+    .panel p + p { margin-top: .65rem; }
+    .panel h4 { color: var(--navy); margin-bottom: .3rem; }
+    .panel ul { padding-left: 1.2rem; }
+    .panel li + li { margin-top: .3rem; }
+    #teaching h3 { font-size: 1.055rem; }
+    #teaching h3:not(:first-of-type) { margin-top: 1.35rem; }
+    #teaching ul { list-style: none; padding: 0; font-size: .96rem; }
+    #teaching li { margin-top: .8rem; line-height: 1.48; }
+    #teaching strong { font-weight: 550; }
+    #teaching span { display: block; color: var(--muted); font-size: .935rem; }
+    #teaching small { font-size: .88rem; color: var(--muted); }
+    footer { margin: 2.8rem 0 2rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+    @media (max-height: 490px) and (min-width: 801px) { .rail { position: static; } }
+    @media (max-width: 800px) {
+      html { scroll-padding-top: 4.6rem; }
+      .layout { display: block; width: min(42rem, 90%); margin: 0 auto; }
+      .rail { top: 0; z-index: 2; background: #fff; }
+      .rail img { display: none; }
+      nav { display: flex; gap: 1.55rem; margin: 0; border-bottom: 1px solid var(--line); }
+      nav a { border: 0; border-bottom: 2px solid transparent; padding: .9rem 0 .78rem; font-size: .95rem; }
+      .identity { display: flex; align-items: center; gap: 1.1rem; margin-top: 1.45rem; }
+      .mobile-photo { display: block; flex: none; width: clamp(5.2rem, 24vw, 7rem); }
+      h1 { font-size: clamp(1.65rem, 7.65vw, 2.4rem); }
+      .affiliation { font-size: .96rem; line-height: 1.5; }
+      .bio { font-size: 1rem; }
+      .contact { column-gap: 1.15rem; }
+      .contact a, button { min-height: 2.75rem; font-size: .93rem; }
+      h2 { margin: 1.7rem 0 .8rem; font-size: 1.23rem; }
+      h3 { font-size: 1.1rem; }
+      time, .previous { font-size: .875rem; }
+    }
+    @media (max-width: 520px) {
+      .affiliation span { display: block; }
+      .affiliation .sep { display: none; }
+      .paper-head time { width: 100%; }
+      .actions { gap: 0 1.25rem; }
+      .panel { padding-left: .8rem; }
+    }
+    @media (max-width: 365px) {
+      .identity { gap: .8rem; }
+      .contact { flex-direction: column; align-items: flex-start; }
+      .contact a { min-height: 2.35rem; }
+    }
+    @media print {
+      .layout { display: block; width: auto; margin: 0; }
+      .rail, .actions, footer, .skip { display: none; }
+      h2, h3 { break-after: avoid; }
+      article, li { break-inside: avoid; }
     }
   </style>
 </head>
 <body>
-  <aside class="nav">
-    <div class="brand"><a href="/" style="color:#13294B; text-decoration:none; opacity:1">Hyunjae Lee<small>UNC‑Chapel Hill</small></a></div>
-    <nav class="links">
-      <a href="#research">Research</a>
-      <a href="#teaching">Teaching</a>
-    </nav>
-  </aside>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="layout">
+    <aside class="rail">
+      <img class="portrait" src="assets/profile.jpg" alt="Hyunjae Lee" width="192" height="240">
+      <nav aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#teaching">Teaching</a>
+      </nav>
+    </aside>
 
-  <div class="wrap">
-    <div class="container">
-      <section id="about">
-        <div class="section-body">
-          <div class="about">
-            <img src="assets/profile.jpg" alt="Hyunjae Lee" class="about-photo">
-            <div class="bio">
-              <h1 style="margin-top:0; font-size:2rem; font-weight:800; color:#13294B; letter-spacing:.5px;">Hyunjae Lee</h1>
-              <p>I am a PhD candidate in Economics at UNC-Chapel Hill. My research interests are in macroeconomics and innovation.</p>
-              <p style="font-weight:600">Email: <a class="inline" href="mailto:hyunjae.lee@unc.edu">hyunjae.lee@unc.edu</a> · <a class="inline" href="mailto:hyunjae.a.lee@gmail.com">hyunjae.a.lee@gmail.com</a></p>
-              <p><a class="inline" href="cv.pdf">Download CV (PDF)</a></p>
-            </div>
+    <main id="main">
+      <header id="about">
+        <div class="identity">
+          <img class="portrait mobile-photo" src="assets/profile.jpg" alt="Hyunjae Lee" width="112" height="140">
+          <div>
+            <h1>Hyunjae Lee</h1>
+            <p class="affiliation">PhD Candidate in Economics<span class="sep">, </span><span>UNC&ndash;Chapel Hill</span></p>
           </div>
         </div>
-      </section>
-
-      <section id="research">
-        <div class="section-body">
-          <h2 style="color:#13294B">Working Papers</h2>
-          <div class="pub">
-            <div class="pub-header">
-              <a
-                class="title inline"
-                href="papers/market-creation-competition-and-growth.pdf"
-                type="application/pdf"
-                aria-label="Market Creation, Competition, and Growth (PDF)"
-                style="color:#000000"
-              >Market Creation, Competition, and Growth</a>
-              <div class="pub-controls">
-                <button
-                  class="abstract-toggle"
-                  type="button"
-                  aria-expanded="false"
-                  aria-controls="growth-abstract"
-                >Abstract</button>
-                <time class="meta" datetime="2026-12">December 2026</time>
-              </div>
-            </div>
-
-            <p class="previous-title">
-              Previously circulated as “<cite>Growth with Endogenous Industry Dynamics</cite>”
-            </p>
-
-            <div class="abstract-text" id="growth-abstract" hidden>
-              <p>
-                I develop a step-by-step endogenous growth model to study how market creation 
-                shapes innovation and long-run growth and whether subsidizing it raises welfare. 
-                After observing the competition they would face in an existing market, entrants 
-                choose between joining it and creating another with a new product line. Joining 
-                intensifies within-market competition, whereas creation reduces each market's 
-                share of spending and generates knowledge that later entrants can build on. As 
-                markets age, changes in competition slow innovation per incumbent and encourage 
-                entrants to open new markets that sustain aggregate growth. In the U.S. 
-                calibration, 24.8% of aggregate growth comes from market creation and the rest 
-                from frontier advances in existing markets. The social value of the knowledge 
-                created exceeds the entrant's private gain in every market state. Yet a uniform 
-                subsidy raises growth but lowers welfare by shifting the economy toward younger 
-                markets with fewer producers. In contrast, a targeted subsidy can raise welfare.
-              </p>
-            </div>
-
-            <div class="presented-at">
-              Presented at: NASM ES (2026); CEA (2026); Spring Midwest Macro (2026);
-              I-85 Macro Workshop (2025); EGSC, WUSTL (2025); Tiago Pires Graduate
-              Student Conference, UNC (2025)
-            </div>
-          </div>
-
-          <h2 style="color:#13294B; margin-top:2rem;">Work in Progress</h2>
-          <div class="pub">
-            <div class="pub-header">
-              <div class="title">Technologies of Knowledge Production</div>
-            </div>
-          </div>
+        <p class="bio">My research focuses on macroeconomics and innovation. I study how new technologies and markets emerge and evolve, and how innovation policy shapes long-run growth.</p>
+        <div class="contact">
+          <a href="cv.pdf" type="application/pdf" aria-label="Curriculum vitae (PDF)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5h9l5 5v14H5zM14 3v5h5M8.5 12h7m-7 4h7"/></svg>
+            CV (PDF)
+          </a>
+          <a href="mailto:hyunjae.lee@unc.edu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+            hyunjae.lee@unc.edu
+          </a>
         </div>
+      </header>
+
+      <section id="research" aria-label="Research">
+        <h2>Working Papers</h2>
+        <article aria-labelledby="mccg-title">
+          <div class="paper-head">
+            <h3 id="mccg-title"><a href="papers/market-creation-competition-and-growth.pdf" type="application/pdf">Market Creation, Competition, and Growth&nbsp;<span class="pdf">[PDF]</span></a></h3>
+            <time datetime="2026-12">December 2026</time>
+          </div>
+          <p class="summary">Market creation generates knowledge spillovers and sustains long-run growth. A uniform subsidy accelerates growth but lowers welfare by shifting the economy toward younger markets. Targeted subsidies can spur incumbent R&amp;D and raise welfare by reshaping the threat of rival entry.</p>
+          <p class="previous">Previously circulated as &ldquo;<cite>Growth with Endogenous Industry Dynamics</cite>&rdquo;</p>
+          <div class="actions" hidden>
+            <button type="button" aria-expanded="false" aria-controls="growth-abstract">Abstract</button>
+            <button type="button" aria-expanded="false" aria-controls="presentations">Presentations (6)</button>
+          </div>
+          <div class="panel" id="growth-abstract">
+            <h4>Abstract</h4>
+            <p>I develop a step-by-step endogenous growth model to study how market creation shapes innovation and long-run growth and whether subsidizing it raises welfare. After observing the competition they would face in an existing market, entrants choose between joining it and creating another with a new product line. Joining intensifies within-market competition, whereas creation reduces each market&rsquo;s share of spending and generates knowledge that later entrants can build on.</p>
+            <p>As markets age, changes in competition slow innovation per incumbent and encourage entrants to open new markets that sustain aggregate growth. In the U.S. calibration, 24.8% of aggregate growth comes from market creation and the rest from frontier advances in existing markets. The social value of the knowledge created exceeds the entrant&rsquo;s private gain in every market state. Yet a uniform subsidy raises growth but lowers welfare by shifting the economy toward younger markets with fewer producers. In contrast, a targeted subsidy can raise welfare.</p>
+          </div>
+          <div class="panel" id="presentations">
+            <h4>Presentations</h4>
+            <ul>
+              <li>North American Summer Meeting of the Econometric Society (NASMES), 2026</li>
+              <li>Annual Meeting of the Canadian Economics Association, 2026</li>
+              <li>Spring Midwest Macroeconomics Meeting, 2026</li>
+              <li>I-85 Macroeconomics Workshop, 2025</li>
+              <li>Economics Graduate Student Conference, Washington University in St. Louis, 2025</li>
+              <li>Tiago Pires Graduate Student Conference, UNC&ndash;Chapel Hill, 2025</li>
+            </ul>
+          </div>
+        </article>
+
+        <h2>Work in Progress</h2>
+        <article id="tkp" aria-labelledby="tkp-title">
+          <h3 id="tkp-title">Technologies of Knowledge Production</h3>
+          <p class="summary">I construct a new network dataset by clustering U.S. patents based on shared references. The data reveal medium-term waves in the rate of new cluster formation. These waves can arise endogenously through the interaction between experimentation and development.</p>
+        </article>
       </section>
 
       <section id="teaching">
-        <div class="section-body">
-          <h2 style="color:#13294B">Teaching</h2>
-
-          <p><strong>UNC Chapel Hill</strong></p>
-          <ul>
-            <li>Advanced Macro Theory I — TA for Lutz Hendricks (Fall 2023), Can Tian (Fall 2025, 2026)</li>
-            <li>Advanced Macro Theory II — TA for Stan Rabinovich (Spring 2024)</li>
-            <li>Intermediate Macro (Undergraduate) — TA for Ying Chao (Spring 2026)</li>
-            <li>Financial Economics (Undergraduate) — TA for Chris Roark (Fall 2024)</li>
-          </ul>
-
-          <p><strong>Seoul National University</strong></p>
-          <ul>
-            <li>Advanced Macroeconomics — TA for Yena Park (Fall 2020)</li>
-            <li>Macro Theory (Undergraduate) — TA for Yongsung Chang (Fall 2021)</li>
-          </ul>
-        </div>
+        <h2>Teaching</h2>
+        <h3>UNC&ndash;Chapel Hill</h3>
+        <ul>
+          <li><strong>Advanced Macroeconomic Theory I</strong> <small>(graduate)</small><span>TA for Lutz Hendricks (Fall 2023) and Can Tian (Fall 2025, 2026)</span></li>
+          <li><strong>Advanced Macroeconomic Theory II</strong> <small>(graduate)</small><span>TA for Stan Rabinovich (Spring 2024)</span></li>
+          <li><strong>Intermediate Macroeconomics</strong> <small>(undergraduate)</small><span>TA for Ying Chao (Spring 2026)</span></li>
+          <li><strong>Financial Economics</strong> <small>(undergraduate)</small><span>TA for Chris Roark (Fall 2024)</span></li>
+        </ul>
+        <h3>Seoul National University</h3>
+        <ul>
+          <li><strong>Macroeconomic Theory</strong> <small>(graduate)</small><span>TA for Yongsung Chang (Fall 2021)</span></li>
+          <li><strong>Advanced Macroeconomics</strong> <small>(graduate)</small><span>TA for Yena Park (Fall 2020)</span></li>
+        </ul>
       </section>
 
-      <footer style="color:var(--muted); margin:2rem 0 1rem 0; font-size:.95rem">
-        © <span id="year"></span> Hyunjae Lee
-      </footer>
-    </div>
+      <footer>&copy; <span id="year"></span> Hyunjae Lee</footer>
+    </main>
   </div>
-
   <script>
-    const links = Array.from(document.querySelectorAll('.nav a'));
-    const sections = Array.from(document.querySelectorAll('section'));
-
-    // Smooth-scroll and set active immediately on click
-    links.forEach(a => {
-      a.addEventListener('click', e => {
-        if (a.hash) {
-          e.preventDefault();
-          const target = document.querySelector(a.hash);
-          if (target) {
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            history.replaceState(null, '', a.hash);
-            // Immediately mark the clicked link active
-            links.forEach(l => l.classList.toggle('active', l === a));
-          }
-        }
-      });
-    });
-
-    // Keep the selected section highlighted when the page ends before it reaches the top.
-    function setActiveOnScroll() {
-      const navBottom = window.matchMedia('(max-width: 860px)').matches
-        ? document.querySelector('.nav').getBoundingClientRect().bottom
-        : 0;
-      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
-      const selected = sections.find(s => '#' + s.id === location.hash);
+    const nav = document.querySelector('nav');
+    const links = [...nav.querySelectorAll('a')];
+    const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+    function highlight() {
+      const offset = matchMedia('(max-width: 800px)').matches ? nav.offsetHeight : 0;
+      const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
       let current = sections[0];
-
       for (const section of sections) {
-        if (section.getBoundingClientRect().top <= navBottom + 48) current = section;
+        if (section.getBoundingClientRect().top <= offset + 56) current = section;
       }
-      if (atEnd && selected && selected.getBoundingClientRect().top >= navBottom - 1) {
-        current = selected;
-      } else if (atEnd && window.scrollY > 0) {
-        current = sections[sections.length - 1];
+      if (bottom) {
+        const selected = sections.find(section => '#' + section.id === location.hash);
+        if (selected && selected.getBoundingClientRect().top >= offset - 1) current = selected;
+        else if (window.scrollY > 0) current = sections[sections.length - 1];
       }
-      links.forEach(link => link.classList.toggle('active', link.hash === '#' + current.id));
+      for (const link of links) {
+        if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
     }
-
-    // On load: jump to hash (if any) and set correct active link
-    window.addEventListener('load', () => {
-      if (location.hash && document.querySelector(location.hash)) {
-        document.querySelector(location.hash).scrollIntoView();
-      }
-      setActiveOnScroll();
-    });
-
-    window.addEventListener('scroll', setActiveOnScroll, { passive: true });
-    window.addEventListener('resize', setActiveOnScroll);
-    document.querySelectorAll('.abstract-toggle').forEach(button => {
+    const actions = document.querySelector('.actions');
+    const controls = [...actions.querySelectorAll('button')];
+    function showPanel(button, open) {
+      document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
+    }
+    for (const button of controls) {
+      showPanel(button, false);
       button.addEventListener('click', () => {
-        const abstract = document.getElementById(button.getAttribute('aria-controls'));
-        const isOpen = button.getAttribute('aria-expanded') === 'true';
-        button.setAttribute('aria-expanded', String(!isOpen));
-        abstract.hidden = isOpen;
-        setActiveOnScroll();
+        const open = button.getAttribute('aria-expanded') !== 'true';
+        for (const item of controls) showPanel(item, item === button && open);
+        highlight();
       });
-    });
+    }
+    actions.hidden = false;
+    document.getElementById('year').textContent = new Date().getFullYear();
+    for (const event of ['load', 'scroll', 'resize', 'hashchange']) {
+      window.addEventListener(event, highlight, { passive: true });
+    }
+    highlight();
   </script>
 </body>
 </html>
